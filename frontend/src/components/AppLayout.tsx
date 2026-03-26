@@ -1,10 +1,14 @@
-import type { PropsWithChildren } from "react";
+﻿import type { PropsWithChildren } from "react";
 
-type ViewKey = "dashboard" | "tasks" | "finance";
+import type { FamilySummary, ViewKey } from "../types";
 
 interface AppLayoutProps extends PropsWithChildren {
   currentView: ViewKey;
   onChangeView: (view: ViewKey) => void;
+  currentUserName: string;
+  families: FamilySummary[];
+  activeFamilyId: number | null;
+  onChangeFamily: (familyId: number) => void;
 }
 
 const navItems: Array<{ key: ViewKey; label: string }> = [
@@ -13,7 +17,15 @@ const navItems: Array<{ key: ViewKey; label: string }> = [
   { key: "finance", label: "财务中心" },
 ];
 
-export function AppLayout({ currentView, onChangeView, children }: AppLayoutProps) {
+export function AppLayout({
+  currentView,
+  onChangeView,
+  currentUserName,
+  families,
+  activeFamilyId,
+  onChangeFamily,
+  children,
+}: AppLayoutProps) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -40,11 +52,26 @@ export function AppLayout({ currentView, onChangeView, children }: AppLayoutProp
             <h2>家庭事务与财务管家平台</h2>
             <p>把“事、钱、物、人、时间”统一管理起来</p>
           </div>
-          <div className="user-pill">演示账号 / 管理员</div>
+          <div className="topbar-actions">
+            <label className="family-switcher">
+              <span>当前家庭</span>
+              <select
+                value={activeFamilyId ?? ""}
+                onChange={(event) => onChangeFamily(Number(event.target.value))}
+                disabled={families.length === 0}
+              >
+                {families.map((family) => (
+                  <option key={family.id} value={family.id}>
+                    {family.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="user-pill">{currentUserName}</div>
+          </div>
         </header>
         {children}
       </main>
     </div>
   );
 }
-

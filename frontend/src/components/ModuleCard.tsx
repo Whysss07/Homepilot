@@ -1,4 +1,4 @@
-interface ModuleCardProps {
+﻿interface ModuleCardProps {
   title: string;
   description: string;
   bullets: string[];
@@ -17,4 +17,3 @@ export function ModuleCard({ title, description, bullets }: ModuleCardProps) {
     </div>
   );
 }
-

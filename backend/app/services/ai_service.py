@@ -1,9 +1,47 @@
-def build_household_summary(period: str) -> str:
-    """
-    AI 摘要服务占位实现。
-    后续可以替换为大模型调用、RAG 检索和规则引擎混合编排。
-    """
-    if period == "monthly":
-        return "本月家庭总支出平稳，餐饮与日用品支出占比较高，建议关注订阅类固定开销。"
-    return "本周共记录 6 项家庭事务、4 笔支出，建议优先处理即将到期的账单与采购任务。"
+﻿from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.models import ExpenseRecord, Family, Task
+
+
+def utc_now() -> datetime:
+    return datetime.now(UTC).replace(tzinfo=None)
+
+
+def build_household_summary(db: Session, family_id: int, period: str) -> str:
+    """基于数据库中的真实数据生成家庭摘要。"""
+    family = db.get(Family, family_id)
+    if family is None:
+        return '未找到对应家庭，暂时无法生成摘要。'
+
+    now = utc_now()
+    start_at = now - timedelta(days=30 if period == 'monthly' else 7)
+
+    task_total = db.scalar(
+        select(func.count(Task.id)).where(
+            Task.family_id == family_id,
+            Task.created_at >= start_at,
+        )
+    ) or 0
+    pending_total = db.scalar(
+        select(func.count(Task.id)).where(
+            Task.family_id == family_id,
+            Task.status != 'done',
+        )
+    ) or 0
+    expense_total = db.scalar(
+        select(func.coalesce(func.sum(ExpenseRecord.amount), 0)).where(
+            ExpenseRecord.family_id == family_id,
+            ExpenseRecord.occurred_at >= start_at,
+        )
+    ) or 0
+
+    period_label = '本月' if period == 'monthly' else '本周'
+    return (
+        f'{family.name}{period_label}新增任务 {task_total} 项，'
+        f'当前仍有 {pending_total} 项未完成；'
+        f'记录支出 {expense_total:.2f} 元。'
+        '建议优先处理临近截止的事务，并关注高频支出类别。'
+    )

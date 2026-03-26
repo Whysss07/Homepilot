@@ -1,4 +1,4 @@
-interface StatCardProps {
+﻿interface StatCardProps {
   title: string;
   value: string;
   description: string;
@@ -13,4 +13,3 @@ export function StatCard({ title, value, description }: StatCardProps) {
     </div>
   );
 }
-

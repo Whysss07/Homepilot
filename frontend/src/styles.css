@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   color-scheme: light;
   font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: #172033;
@@ -15,8 +15,26 @@ body {
   background: #f5f7fb;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid #d7deea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+textarea {
+  resize: vertical;
 }
 
 .app-shell {
@@ -82,6 +100,26 @@ button {
   color: #68748a;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.family-switcher {
+  min-width: 220px;
+}
+
+.family-switcher span {
+  display: block;
+  color: #68748a;
+  font-size: 12px;
+}
+
+.family-switcher select {
+  margin-top: 4px;
+}
+
 .user-pill {
   background: #fff;
   border-radius: 999px;
@@ -93,6 +131,12 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.two-column-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
 }
 
 .stats-grid,
@@ -149,6 +193,7 @@ button {
   padding: 12px 10px;
   border-bottom: 1px solid #e8edf5;
   text-align: left;
+  vertical-align: top;
 }
 
 .primary-btn {
@@ -160,6 +205,83 @@ button {
   cursor: pointer;
 }
 
+.primary-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
 .ai-summary p {
   line-height: 1.8;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label span {
+  font-size: 14px;
+  color: #334155;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.small-text {
+  font-size: 12px;
+}
+
+.error-text,
+.error-banner {
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.error-banner {
+  margin-bottom: 16px;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+.login-panel {
+  width: 420px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+.login-panel h1 {
+  margin-top: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.login-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.demo-hint {
+  margin-top: 20px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
 }

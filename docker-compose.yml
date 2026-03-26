@@ -23,13 +23,14 @@ services:
     environment:
       APP_NAME: HomePilot API
       APP_ENV: development
-      DATABASE_URL: postgresql+psycopg2://homepilot:homepilot@postgres:5432/homepilot
+      DATABASE_URL: sqlite:///./data/homepilot.db
       REDIS_URL: redis://redis:6379/0
     ports:
       - "8000:8000"
     depends_on:
-      - postgres
       - redis
+    volumes:
+      - backend_data:/app/data
 
   frontend:
     build:
@@ -40,5 +41,5 @@ services:
       - backend
 
 volumes:
+  backend_data:
   postgres_data:
-

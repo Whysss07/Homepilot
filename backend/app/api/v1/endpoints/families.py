@@ -1,5 +1,5 @@
-﻿from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+﻿from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.database import get_db
@@ -39,8 +39,19 @@ def _family_to_detail(family: Family) -> FamilyDetail:
 
 
 @router.get('', response_model=list[FamilySummary])
-def list_families(db: Session = Depends(get_db)) -> list[FamilySummary]:
-    families = db.scalars(select(Family).options(selectinload(Family.members))).all()
+def list_families(
+    user_id: int | None = Query(default=None),
+    db: Session = Depends(get_db),
+) -> list[FamilySummary]:
+    stmt = select(Family).options(selectinload(Family.members))
+    if user_id is not None:
+        stmt = (
+            stmt.join(FamilyMember, FamilyMember.family_id == Family.id, isouter=True)
+            .where(or_(Family.owner_id == user_id, FamilyMember.user_id == user_id))
+            .distinct()
+        )
+
+    families = db.scalars(stmt).all()
     return [
         FamilySummary(
             id=family.id,
@@ -129,20 +140,27 @@ def add_family_member(family_id: int, payload: FamilyMemberCreate, db: Session =
     if family is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='家庭不存在')
 
-    user = db.get(User, payload.user_id)
+    user = None
+    if payload.user_id is not None:
+        user = db.get(User, payload.user_id)
+    elif payload.username:
+        user = db.scalar(select(User).where(User.username == payload.username))
+    else:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail='请提供 user_id 或 username')
+
     if user is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='用户不存在')
 
     exists = db.scalar(
         select(FamilyMember).where(
             FamilyMember.family_id == family_id,
-            FamilyMember.user_id == payload.user_id,
+            FamilyMember.user_id == user.id,
         )
     )
     if exists is not None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail='该用户已在家庭中')
 
-    db.add(FamilyMember(family_id=family_id, user_id=payload.user_id, role=payload.role))
+    db.add(FamilyMember(family_id=family_id, user_id=user.id, role=payload.role))
     db.commit()
 
     family = db.scalar(

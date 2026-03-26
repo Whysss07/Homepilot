@@ -285,3 +285,53 @@ textarea {
   background: #eff6ff;
   color: #1d4ed8;
 }
+
+.stats-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.modules-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.auth-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.switch-btn {
+  border: 1px solid #d7deea;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.switch-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.success-text {
+  color: #027a48;
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.secondary-btn {
+  border: 1px solid #d7deea;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: #fff;
+  color: #172033;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background: #f8fafc;
+}

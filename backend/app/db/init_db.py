@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import SessionLocal, create_db_and_tables
 from app.core.security import hash_password
-from app.models import Budget, ExpenseRecord, Family, FamilyMember, Task, User
+from app.models import Budget, ExpenseRecord, Family, FamilyMember, ShoppingItem, Task, User
 
 
 def utc_now() -> datetime:
@@ -98,6 +98,31 @@ def seed_demo_data(db: Session) -> None:
                 payment_method='支付宝',
                 note='洗衣液',
                 occurred_at=now - timedelta(days=1),
+            ),
+        ]
+    )
+
+    db.add_all(
+        [
+            ShoppingItem(
+                family_id=family.id,
+                name="牛奶",
+                quantity=2,
+                estimated_price=12.5,
+                category="食品",
+                status="pending",
+                purchaser_id=parent_user.id,
+                note="早餐常备",
+            ),
+            ShoppingItem(
+                family_id=family.id,
+                name="洗衣液",
+                quantity=1,
+                estimated_price=45.0,
+                category="日用品",
+                status="pending",
+                purchaser_id=demo_user.id,
+                note="库存不足",
             ),
         ]
     )

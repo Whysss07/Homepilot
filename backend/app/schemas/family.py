@@ -15,7 +15,8 @@ class FamilyUpdate(BaseModel):
 
 
 class FamilyMemberCreate(BaseModel):
-    user_id: int = Field(..., description='用户 ID')
+    user_id: int | None = Field(default=None, description='用户 ID')
+    username: str | None = Field(default=None, description='用户名')
     role: str = Field(default='member', description='家庭角色')
 
 

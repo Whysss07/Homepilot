@@ -24,6 +24,10 @@ class Family(Base):
     tasks: Mapped[list['Task']] = relationship(back_populates='family', cascade='all, delete-orphan')
     expenses: Mapped[list['ExpenseRecord']] = relationship(back_populates='family', cascade='all, delete-orphan')
     budgets: Mapped[list['Budget']] = relationship(back_populates='family', cascade='all, delete-orphan')
+    shopping_items: Mapped[list["ShoppingItem"]] = relationship(
+        back_populates="family",
+        cascade="all, delete-orphan",
+    )
 
 
 class FamilyMember(Base):

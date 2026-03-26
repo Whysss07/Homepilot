@@ -1,4 +1,4 @@
-﻿export type ViewKey = "dashboard" | "tasks" | "finance";
+﻿export type ViewKey = "dashboard" | "tasks" | "finance" | "shopping";
 
 export interface User {
   id: number;
@@ -11,6 +11,23 @@ export interface Session {
   access_token: string;
   token_type: string;
   user: User;
+}
+
+export interface RegisterInput {
+  username: string;
+  nickname: string;
+  password: string;
+}
+
+export interface FamilyCreateInput {
+  name: string;
+  description?: string;
+  owner_id: number;
+}
+
+export interface FamilyMemberCreateInput {
+  username: string;
+  role?: string;
 }
 
 export interface FamilySummary {
@@ -75,6 +92,20 @@ export interface BudgetOverview {
   expense_count: number;
 }
 
+export interface ShoppingItem {
+  id: number;
+  family_id: number;
+  name: string;
+  quantity: number;
+  estimated_price: number;
+  category: string;
+  status: string;
+  purchaser_id: number | null;
+  purchaser_name: string | null;
+  note: string;
+  created_at: string;
+}
+
 export interface SummaryResponse {
   content: string;
 }
@@ -98,4 +129,15 @@ export interface ExpenseCreateInput {
   payment_method?: string;
   note?: string;
   occurred_at?: string | null;
+}
+
+export interface ShoppingCreateInput {
+  family_id: number;
+  name: string;
+  quantity?: number;
+  estimated_price?: number;
+  category?: string;
+  status?: string;
+  purchaser_id?: number | null;
+  note?: string;
 }

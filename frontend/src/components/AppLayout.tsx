@@ -9,12 +9,14 @@ interface AppLayoutProps extends PropsWithChildren {
   families: FamilySummary[];
   activeFamilyId: number | null;
   onChangeFamily: (familyId: number) => void;
+  onLogout: () => void;
 }
 
 const navItems: Array<{ key: ViewKey; label: string }> = [
   { key: "dashboard", label: "总览" },
   { key: "tasks", label: "事务中心" },
   { key: "finance", label: "财务中心" },
+  { key: "shopping", label: "采购清单" },
 ];
 
 export function AppLayout({
@@ -24,6 +26,7 @@ export function AppLayout({
   families,
   activeFamilyId,
   onChangeFamily,
+  onLogout,
   children,
 }: AppLayoutProps) {
   return (
@@ -68,6 +71,9 @@ export function AppLayout({
               </select>
             </label>
             <div className="user-pill">{currentUserName}</div>
+            <button className="secondary-btn" type="button" onClick={onLogout}>
+              退出登录
+            </button>
           </div>
         </header>
         {children}

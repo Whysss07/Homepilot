@@ -1,4 +1,4 @@
-# Backend
+﻿# Backend
 
 HomePilot 后端服务，基于 FastAPI + SQLAlchemy。
 
@@ -16,6 +16,7 @@ HomePilot 后端服务，基于 FastAPI + SQLAlchemy。
 - 家庭成员新增、移除
 - 任务 CRUD
 - 支出记录 CRUD
+- 采购清单 CRUD
 - 月度预算查询 / 创建 / 更新
 - AI 家庭摘要生成
 - 启动自动建表
@@ -77,6 +78,14 @@ backend/
 - `POST /api/v1/finance/budgets`
 - `PATCH /api/v1/finance/budgets/{budget_id}`
 
+### 采购模块
+
+- `GET /api/v1/shopping`
+- `GET /api/v1/shopping/{item_id}`
+- `POST /api/v1/shopping`
+- `PATCH /api/v1/shopping/{item_id}`
+- `DELETE /api/v1/shopping/{item_id}`
+
 ### AI 模块
 
 - `POST /api/v1/ai/summary`
@@ -90,21 +99,14 @@ backend/
 - 用户：`demo / 123456`
 - 用户：`parent / 123456`
 - 家庭：`温馨之家`
-- 示例任务、支出、预算数据
+- 示例任务、支出、预算、采购数据
 
 ---
 
 ## 启动方式
 
-进入目录：
-
 ```bash
 cd backend
-```
-
-如果虚拟环境已创建：
-
-```bash
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
@@ -112,9 +114,7 @@ cd backend
 
 - [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
----
-
-## 手动初始化数据库
+手动初始化数据库：
 
 ```bash
 .\.venv\Scripts\python.exe -m app.db.init_db
@@ -142,7 +142,7 @@ DATABASE_URL=sqlite:///./homepilot.db
 
 - 课程设计中期版本
 - 前后端联调版本
-- 后续扩展采购清单、家庭资产、提醒中心的基础服务层
+- 后续扩展家庭资产、提醒中心的基础服务层
 
 ---
 
@@ -154,5 +154,5 @@ DATABASE_URL=sqlite:///./homepilot.db
 2. JWT 鉴权
 3. 权限控制
 4. 单元测试 / 接口测试
-5. 采购清单与家庭资产模块
+5. 家庭资产与提醒模块
 6. OCR 与自然语言记账

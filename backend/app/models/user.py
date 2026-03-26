@@ -23,3 +23,4 @@ class User(Base):
     memberships: Mapped[list['FamilyMember']] = relationship(back_populates='user', cascade='all, delete-orphan')
     tasks: Mapped[list['Task']] = relationship(back_populates='assignee')
     expenses: Mapped[list['ExpenseRecord']] = relationship(back_populates='user')
+    shopping_items: Mapped[list["ShoppingItem"]] = relationship(back_populates="purchaser")

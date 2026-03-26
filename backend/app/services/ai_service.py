@@ -3,7 +3,7 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import ExpenseRecord, Family, Task
+from app.models import ExpenseRecord, Family, ShoppingItem, Task
 
 
 def utc_now() -> datetime:
@@ -37,11 +37,18 @@ def build_household_summary(db: Session, family_id: int, period: str) -> str:
             ExpenseRecord.occurred_at >= start_at,
         )
     ) or 0
+    shopping_total = db.scalar(
+        select(func.count(ShoppingItem.id)).where(
+            ShoppingItem.family_id == family_id,
+            ShoppingItem.status != "purchased",
+        )
+    ) or 0
 
     period_label = '本月' if period == 'monthly' else '本周'
     return (
         f'{family.name}{period_label}新增任务 {task_total} 项，'
         f'当前仍有 {pending_total} 项未完成；'
-        f'记录支出 {expense_total:.2f} 元。'
-        '建议优先处理临近截止的事务，并关注高频支出类别。'
+        f'记录支出 {expense_total:.2f} 元；'
+        f'采购清单中还有 {shopping_total} 项待处理。'
+        '建议优先处理临近截止的事务，并合并采购高频生活用品。'
     )

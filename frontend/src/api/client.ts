@@ -2,12 +2,18 @@
   BudgetOverview,
   ExpenseCreateInput,
   ExpenseItem,
+  FamilyCreateInput,
   FamilyDetail,
+  FamilyMemberCreateInput,
   FamilySummary,
+  RegisterInput,
   Session,
+  ShoppingCreateInput,
+  ShoppingItem,
   SummaryResponse,
   TaskCreateInput,
   TaskItem,
+  User,
 } from "../types";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://127.0.0.1:8000/api/v1";
@@ -53,13 +59,31 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 }
 
 export const apiClient = {
+  register: (payload: RegisterInput) =>
+    request<User>("/auth/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
   login: (username: string, password: string) =>
     request<Session>("/auth/login", {
       method: "POST",
       body: JSON.stringify({ username, password }),
     }),
 
-  getFamilies: () => request<FamilySummary[]>("/families"),
+  getFamilies: (userId?: number) => request<FamilySummary[]>(userId ? `/families?user_id=${userId}` : "/families"),
+
+  createFamily: (payload: FamilyCreateInput) =>
+    request<FamilyDetail>("/families", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  addFamilyMember: (familyId: number, payload: FamilyMemberCreateInput) =>
+    request<FamilyDetail>(`/families/${familyId}/members`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   getFamily: (familyId: number) => request<FamilyDetail>(`/families/${familyId}`),
 
@@ -75,6 +99,14 @@ export const apiClient = {
 
   createExpense: (payload: ExpenseCreateInput) =>
     request<ExpenseItem>("/finance/expenses", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getShoppingItems: (familyId: number) => request<ShoppingItem[]>(`/shopping?family_id=${familyId}`),
+
+  createShoppingItem: (payload: ShoppingCreateInput) =>
+    request<ShoppingItem>("/shopping", {
       method: "POST",
       body: JSON.stringify(payload),
     }),
